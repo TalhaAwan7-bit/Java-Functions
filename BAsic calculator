@@ -1,0 +1,76 @@
+Q1: Practice Method Question
+i. Student Marks Calculator
+ Instruction:
+Implement the following functions:
+• void totalMarks (int m1, int m2, int m3) → returns the sum of three subject marks.
+• double averageMarks () → returns the average.
+• char grade (double avg) → returns grade (A, B, C,F) based on average.
+a) Marks ≥ 85 → "A"
+b) Marks ≥ 70 → "B"
+c) Marks ≥ 50 → "C"
+d) Otherwise → "Fail" 
+Task: Ask the user for 3 subject marks, use functions, and display total, average, and grade.
+ Input (user enters marks):
+Enter marks for Subject 1: 90
+Enter marks for Subject 2: 80
+Enter marks for Subject 3: 70
+Output (program displays):
+Total Marks = 240
+Average Marks = 80.0
+Grade = B
+>>>>>>........(_*_)
+import java.util.Scanner;
+
+public class StudentMarksCalculator {
+
+    // Function to calculate total marks
+    static int totalMarks(int m1, int m2, int m3) {
+        return m1 + m2 + m3;
+    }
+
+    // Function to calculate average marks
+    static double averageMarks(int m1, int m2, int m3) {
+        int total = totalMarks(m1, m2, m3);
+        return total / 3.0;   // divide by 3.0 to get double result
+    }
+
+    // Function to calculate grade based on average
+    static char grade(double avg) {
+        if (avg >= 85) {
+            return 'A';
+        } else if (avg >= 70) {
+            return 'B';
+        } else if (avg >= 50) {
+            return 'C';
+        } else {
+            return 'F';   // Fail
+        }
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Asking user for marks
+        System.out.print("Enter marks for Subject 1: ");
+        int m1 = sc.nextInt();
+
+        System.out.print("Enter marks for Subject 2: ");
+        int m2 = sc.nextInt();
+
+        System.out.print("Enter marks for Subject 3: ");
+        int m3 = sc.nextInt();
+
+        // Calculations using functions
+        int total = totalMarks(m1, m2, m3);
+        double avg = averageMarks(m1, m2, m3);
+        char grd = grade(avg);
+
+        // Display results
+        System.out.println("\nTotal Marks = " + total);
+        System.out.println("Average Marks = " + avg);
+        System.out.println("Grade = " + grd);
+
+        sc.close();
+    }
+}
