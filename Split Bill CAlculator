@@ -1,0 +1,56 @@
+ii. Split bill Calculator
+ Instruction:
+ You and your friends went to a restaurant. Write a program with the following methods:
+a) double EnterBill(double billAmount)
+• Takes the restaurant’s total bill amount and returns it.
+b) void splitBill ()
+• Divides the total bill equally among all people
+• Formula: Amount per person = totalAmount / people
+ Your program should:
+• Take the total restaurant bill and the number of people as input.
+• Use enterBill to confirm the total bill.
+• Call splitBill to calculate how much each person should pay.
+• Display both the total bill and the per person share.
+Sample Input/Output
+Input:
+Total Bill = 2500, People = 5
+Output:
+Total Bill = 2500.0
+Each person pays = 500.0
+>>>>>>>>........(_*_)
+import java.util.Scanner;
+public class SplitBillCalculator {
+
+    // Method to enter/confirm bill amount
+    static double enterBill(double billAmount) {
+        return billAmount;
+    }
+
+    // Method to split bill among people
+    static void splitBill(double totalAmount, int people) {
+        double perPerson = totalAmount / people;
+        System.out.println("Total Bill = " + totalAmount);
+        System.out.println("Each person pays = " + perPerson);
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Input total bill
+        System.out.print("Enter total bill amount: ");
+        double bill = sc.nextDouble();
+
+        // Input number of people
+        System.out.print("Enter number of people: ");
+        int people = sc.nextInt();
+
+        // Confirm bill using enterBill()
+        double confirmedBill = enterBill(bill);
+
+        // Call splitBill()
+        splitBill(confirmedBill, people);
+
+        sc.close();
+    }
+}
